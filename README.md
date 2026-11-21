@@ -1,0 +1,94 @@
+<img src="assets/logo.png" width="112" height="112" alt="Tanager logo">
+
+# Tanager
+
+Audit a directed edge list before interpreting a vertex's degree. This Blyx workflow framework is part of the geospatial and scientific computing collection.
+
+Duplicated edge rows and loops change degree in a multigraph. Surface those counts before downstream graph analysis. [NetworkX, graph degree](https://networkx.org/documentation/stable/reference/classes/generated/networkx.Graph.degree.html)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-tanager.git
+cd blyx-tanager
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-tanager) · [Package page](https://www.blyx-lang.space/packages/tanager) · [Handbook](https://doc.blyx-lang.space/guide/tanager)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-tanager.git vendor/tanager
+```
+
+```blyx
+use vendor::tanager::tanager;
+
+fn main() {
+    let starts = [1, 1, 2];
+    let ends = [2, 2, 2];
+    let node = 2.0;
+    let result = tanager_inspect(starts, ends, node);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+3
+1
+1
+1
+0
+```
+
+## API
+
+`tanager_inspect(starts, ends, node)`
+
+Returns [incoming, outgoing, graph-wide duplicate edges, graph-wide loops, simple graph flag]. Duplicate detection uses quadratic time for short edge lists. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| starts | Vector of values, each a exact signed integer |
+| ends | Vector of values, each a exact signed integer |
+| node | A exact signed integer |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "1,1,2" "2,2,2" 2
+```
+
+## Libraries
+
+- [GraphDegree](https://github.com/Rahulchaube1/blyx-graphdegree/tree/v0.1.0) — Count incoming and outgoing edges at a named numeric vertex.
+- [EdgeAudit](https://github.com/Rahulchaube1/blyx-edgeaudit/tree/v0.1.0) — Audit exact repeated directed edges and self-loops.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-tanager/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).

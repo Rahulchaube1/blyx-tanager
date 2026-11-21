@@ -1,0 +1,50 @@
+use graphdegree;
+use edgeaudit;
+
+fn tanager_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn tanager_integers(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= -9007199254740991.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn tanager_compute(starts: vector, ends: vector, node: f64) -> vector {
+    let degree = graphdegree_at_node(starts, ends, node);
+    let audit = edgeaudit_duplicates(starts, ends);
+    if len(degree) == 0 || len(audit) == 0 {
+        return [];
+    }
+    let mut simple = 0;
+    if at(audit, 0) == 0.0 && at(audit, 1) == 0.0 {
+        simple = 1;
+    }
+    [at(degree, 0), at(degree, 1), at(audit, 0), at(audit, 1), simple]
+}
+
+// Audit a directed edge list before interpreting a vertex's degree.
+// Returns [incoming, outgoing, graph-wide duplicate edges, graph-wide loops, simple graph flag]. Duplicate detection uses quadratic time for short edge lists.
+pub fn tanager_inspect(starts: vector, ends: vector, node: f64) -> vector {
+    if !tanager_integers(starts) { return []; }
+    if !tanager_integers(ends) { return []; }
+    if !(node >= -9007199254740991.0 && node <= 9007199254740991.0 && node % 1.0 == 0.0) { return []; }
+    let result = tanager_compute(starts, ends, node);
+    if !tanager_finite(result) { return []; }
+    result
+}
