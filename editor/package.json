@@ -1,0 +1,57 @@
+{
+  "name": "blyx-tanager",
+  "displayName": "Blyx Tanager",
+  "description": "Audit a directed edge list before interpreting a vertex's degree.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "tanager",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/tanager",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-tanager.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-tanager/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "tanager.start",
+        "title": "Get started with Tanager",
+        "description": "Audit a directed edge list before interpreting a vertex's degree.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Tanager example",
+            "description": "Create an empty .blyx file, insert blyx-tanager-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/tanager)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
