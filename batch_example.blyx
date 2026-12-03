@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(tanager_batch_header());
+    println!(tanager_batch_record("1,1,2\t2,2,2\t2.0"));
+    println!(tanager_batch_record("1,2\t2,1\t1.0"));
+}
