@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = tanager_bind_columns("trace_id\tnode\tends\tstarts");
+    let result = tanager_bound_record(binding, "request-42\t2.0\t2,2,2\t1,1,2");
+    println!("Bound result");
+    println!(result);
+}
